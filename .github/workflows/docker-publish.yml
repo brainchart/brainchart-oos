@@ -1,0 +1,146 @@
+# Builds the BrainChart app's container image for amd64 and arm64 on native
+# GitHub runners and publishes it to the GitHub Container Registry (ghcr.io)
+# under one multi-architecture name, so `docker run` picks the right build.
+#
+# Runs when a release is published (and on demand from the Actions tab).
+# Images are tagged with the release version (e.g. 1.2.0 and 1.2) and `latest`.
+#
+# The offline variant, which bundles the BrainChart models, is only built when
+# the repository variable PUBLISH_OFFLINE is set to "true" (Settings > Secrets
+# and variables > Actions > Variables). The models are taken from
+# BGDlab/sex_mod_braincharts at the ref in the variable MODEL_REF (default
+# main); set it to a commit for reproducible offline images.
+#
+# Pattern: https://docs.docker.com/build/ci/github-actions/multi-platform/
+
+name: Publish container images
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build:
+    name: Build ${{ matrix.variant }} (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(vars.PUBLISH_OFFLINE == 'true' && '["standard","offline"]' || '["standard"]') }}
+        arch: [amd64, arm64]
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Image name
+        run: |
+          suffix=""
+          if [ "${{ matrix.variant }}" = "offline" ]; then suffix="-offline"; fi
+          echo "IMAGE=${REGISTRY}/${GITHUB_REPOSITORY,,}${suffix}" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v7
+
+      - name: Labels
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          labels: |
+            org.opencontainers.image.title=BrainChart out-of-sample centiles
+            org.opencontainers.image.licenses=CC-BY-NC-ND-4.0
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # The Dockerfile's last step runs the app's dependency checks, so an
+      # incompatible set of packages fails here rather than when scoring
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/${{ matrix.arch }}
+          build-args: |
+            BUNDLE_MODELS=${{ matrix.variant == 'offline' && 'true' || 'false' }}
+            MODEL_REF=${{ vars.MODEL_REF || 'main' }}
+          labels: ${{ steps.meta.outputs.labels }}
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=${{ matrix.variant }}-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.variant }}-${{ matrix.arch }}
+
+      - name: Export digest
+        run: |
+          mkdir -p "${{ runner.temp }}/digests"
+          digest="${{ steps.build.outputs.digest }}"
+          touch "${{ runner.temp }}/digests/${digest#sha256:}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: digests-${{ matrix.variant }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  merge:
+    name: Publish ${{ matrix.variant }}
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        variant: ${{ fromJSON(vars.PUBLISH_OFFLINE == 'true' && '["standard","offline"]' || '["standard"]') }}
+    steps:
+      - name: Image name
+        run: |
+          suffix=""
+          if [ "${{ matrix.variant }}" = "offline" ]; then suffix="-offline"; fi
+          echo "IMAGE=${REGISTRY}/${GITHUB_REPOSITORY,,}${suffix}" >> "$GITHUB_ENV"
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digests-${{ matrix.variant }}-*
+          merge-multiple: true
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tags
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=ref,event=branch
+            type=sha,format=short
+
+      - name: Create multi-architecture image and push
+        working-directory: ${{ runner.temp }}/digests
+        run: |
+          docker buildx imagetools create \
+            $(jq -cr '.tags | map("-t " + .) | join(" ")' <<< "$DOCKER_METADATA_OUTPUT_JSON") \
+            $(printf "${IMAGE}@sha256:%s " *)
+
+      - name: Inspect
+        run: docker buildx imagetools inspect "${IMAGE}:${{ steps.meta.outputs.version }}"

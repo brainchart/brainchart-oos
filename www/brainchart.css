@@ -1,0 +1,9 @@
+.bslib-sidebar-layout > .sidebar { background-color: #f4f7f9; }
+.accordion-button { font-weight: 600; }
+.msg { padding: 0.45rem 0.6rem; margin-bottom: 0.4rem; border-left: 3px solid; border-radius: 3px; font-size: 0.9rem; }
+.msg .fa, .msg svg { margin-right: 0.4rem; }
+.msg-info    { border-color: #3f7f93; background: #eef4f6; }
+.msg-warning { border-color: #d5a021; background: #fbf5e6; }
+.msg-danger  { border-color: #c25539; background: #f9ebe7; }
+.card-footer { font-size: 0.85rem; color: #555; }
+.value-box-value { font-size: 1.8rem !important; }

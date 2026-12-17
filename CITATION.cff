@@ -1,0 +1,90 @@
+# Read by GitHub ("Cite this repository") and by Zenodo when it archives a
+# release. The authors below become the authors of each Zenodo record.
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper describing the sex-moderated BrainChart models (preferred citation below) and the version of the software you used."
+title: "BrainChart: out-of-sample centile estimation"
+type: software
+abstract: >-
+  A Shiny application that scores new neuroimaging data against GAMLSS
+  normative models of brain structure, estimating and removing the offsets
+  of acquisition sites that were not part of the reference sample. It is set
+  up for the sex-moderated BrainChart models and follows their scoring
+  pipeline, so that its scores match the published reference scores.
+authors:
+  - family-names: Bethlehem
+    given-names: Richard A. I.
+    orcid: "https://orcid.org/0000-0002-0714-0685"
+    affiliation: University of Cambridge
+  - family-names: Gardner
+    given-names: Margaret
+    orcid: "https://orcid.org/0000-0002-4498-0827"
+  - family-names: Alexander-Bloch
+    given-names: Aaron
+    orcid: "https://orcid.org/0000-0002-8164-7476"
+  - family-names: Seidlitz
+    given-names: Jakob
+    orcid: "https://orcid.org/0000-0001-6554-1893"
+license: CC-BY-NC-ND-4.0
+keywords:
+  - normative modelling
+  - brain charts
+  - GAMLSS
+  - neuroimaging
+  - centiles
+  - batch harmonisation
+preferred-citation:
+  type: article
+  title: "Brain charts for neuroanatomical sex differences across the human lifespan"
+  journal: bioRxiv
+  year: 2026
+  doi: 10.64898/2026.05.09.724029
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13192866/"
+  authors:
+    - family-names: Gardner
+      given-names: Margaret
+      orcid: "https://orcid.org/0000-0002-4498-0827"
+    - family-names: Dorfschmidt
+      given-names: Lena
+    - family-names: Zimmerman
+      given-names: Dabriel
+    - family-names: Shanmugan
+      given-names: Sheila
+    - family-names: Seidlitz
+      given-names: Jakob
+      orcid: "https://orcid.org/0000-0001-6554-1893"
+    - family-names: Bethlehem
+      given-names: Richard A. I.
+      orcid: "https://orcid.org/0000-0002-0714-0685"
+    - family-names: Pritschet
+      given-names: Laura
+    - family-names: Chen
+      given-names: Andrew A.
+    - name: Lifespan Brain Chart Consortium
+    - family-names: Raznahan
+      given-names: Armin
+    - family-names: Shinohara
+      given-names: Russell T.
+    - family-names: Alexander-Bloch
+      given-names: Aaron
+      orcid: "https://orcid.org/0000-0002-8164-7476"
+    - name: "Alzheimer's Disease Neuroimaging Initiative"
+references:
+  - type: software
+    title: sex_mod_braincharts
+    repository-code: "https://github.com/BGDlab/sex_mod_braincharts"
+    authors:
+      - name: BGDlab
+  - type: software
+    title: gamlssTools
+    repository-code: "https://github.com/BGDlab/gamlssTools"
+    authors:
+      - name: BGDlab
+  - type: article
+    title: "Brain charts for the human lifespan"
+    journal: Nature
+    year: 2022
+    doi: 10.1038/s41586-022-04554-y
+    authors:
+      - family-names: Bethlehem
+        given-names: Richard A. I.
+      - name: et al.

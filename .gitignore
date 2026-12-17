@@ -1,0 +1,11 @@
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+*.zip
+# images saved for Zenodo or local transfer
+*.tar.gz
+build.log
+.DS_Store
+# models are listed from GitHub or bundled at build time, not committed
+models/*.rds

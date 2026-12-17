@@ -1,0 +1,11 @@
+# docker compose up --build    then open http://localhost:3838
+services:
+  brainchart:
+    build: .
+    image: brainchart-oos
+    ports:
+      - "3838:3838"
+    # Uncomment to serve a local folder of models (listed at start-up)
+    # volumes:
+    #   - ./my_models:/srv/brainchart/models:ro
+    restart: unless-stopped

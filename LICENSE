@@ -1,0 +1,21 @@
+BrainChart: out-of-sample centile estimation
+Copyright (c) 2026 the authors listed in CITATION.cff
+
+The files in this repository are licensed under the Creative Commons
+Attribution-NonCommercial-NoDerivatives 4.0 International licence
+(CC BY-NC-ND 4.0), except where stated otherwise.
+
+  Summary:    https://creativecommons.org/licenses/by-nc-nd/4.0/
+  Legal code: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+
+Not covered by this licence:
+
+  * The R packages and other software installed in the container image,
+    which keep their own licences (several are GPL-2 or GPL-3, others MIT,
+    MPL-2.0 or CC BY 4.0). Each image contains THIRD_PARTY_LICENSES.txt,
+    listing every installed package, its version, its licence and where its
+    source code is published.
+
+  * The BrainChart models, which are not part of this repository. They are
+    downloaded at run time from https://github.com/BGDlab/sex_mod_braincharts
+    and remain under the terms set by their authors.
