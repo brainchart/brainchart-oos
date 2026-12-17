@@ -24,6 +24,9 @@ authors:
   - family-names: Seidlitz
     given-names: Jakob
     orcid: "https://orcid.org/0000-0001-6554-1893"
+  - family-names: Chen
+    given-names: Andrew A
+    orcid: "https://orcid.org/0000-0002-5027-6422"
 license: CC-BY-NC-ND-4.0
 keywords:
   - normative modelling
