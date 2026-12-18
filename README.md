@@ -71,7 +71,7 @@ If you use the app, please cite the paper describing the models it applies:
 
 > Gardner M, Dorfschmidt L, Zimmerman D, Shanmugan S, Seidlitz J, Bethlehem RAI, Pritschet L, Chen AA, Lifespan Brain Chart Consortium, Raznahan A, Shinohara RT, Alexander-Bloch A, Alzheimer's Disease Neuroimaging Initiative. Brain charts for neuroanatomical sex differences across the human lifespan. *bioRxiv* (2026). doi:[10.64898/2026.05.09.724029](https://doi.org/10.64898/2026.05.09.724029); [PMC13192866](https://pmc.ncbi.nlm.nih.gov/articles/PMC13192866/).
 
-Releases of the software (Bethlehem RAI, Gardner M, Alexander-Bloch A, Seidlitz J) are archived on Zenodo with a DOI; please also cite the version you used (see `CITATION.cff` or "Cite this repository" on GitHub).
+Releases of the software (Bethlehem RAI, Gardner M, Alexander-Bloch A, Seidlitz J) are archived on Zenodo with a DOI (10.5281/zenodo.25380236. ); please also cite the version you used (see `CITATION.cff` or "Cite this repository" on GitHub).
 
 The app's own files are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (see `LICENSE`): they may be used and shared unchanged, with attribution, for non-commercial purposes. The R packages in the container image keep their own licences, listed with their source locations in `/srv/brainchart/THIRD_PARTY_LICENSES.txt` inside the image. The BrainChart models are not part of this repository and remain under their authors' terms.
 
