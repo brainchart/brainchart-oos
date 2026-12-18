@@ -18,15 +18,15 @@ authors:
   - family-names: Gardner
     given-names: Margaret
     orcid: "https://orcid.org/0000-0002-4498-0827"
-  - family-names: Alexander-Bloch
-    given-names: Aaron
-    orcid: "https://orcid.org/0000-0002-8164-7476"
   - family-names: Seidlitz
     given-names: Jakob
     orcid: "https://orcid.org/0000-0001-6554-1893"
   - family-names: Chen
     given-names: Andrew A
     orcid: "https://orcid.org/0000-0002-5027-6422"
+  - family-names: Alexander-Bloch
+    given-names: Aaron
+    orcid: "https://orcid.org/0000-0002-8164-7476"
 license: CC-BY-NC-ND-4.0
 keywords:
   - normative modelling
