@@ -11,10 +11,6 @@ abstract: >-
   up for the sex-moderated BrainChart models and follows their scoring
   pipeline, so that its scores match the published reference scores.
 authors:
-  - family-names: Bethlehem
-    given-names: Richard A. I.
-    orcid: "https://orcid.org/0000-0002-0714-0685"
-    affiliation: University of Cambridge
   - family-names: Gardner
     given-names: Margaret
     orcid: "https://orcid.org/0000-0002-4498-0827"
@@ -27,6 +23,10 @@ authors:
   - family-names: Alexander-Bloch
     given-names: Aaron
     orcid: "https://orcid.org/0000-0002-8164-7476"
+  - family-names: Bethlehem
+    given-names: Richard A. I.
+    orcid: "https://orcid.org/0000-0002-0714-0685"
+    affiliation: University of Cambridge
 license: CC-BY-NC-ND-4.0
 keywords:
   - normative modelling
